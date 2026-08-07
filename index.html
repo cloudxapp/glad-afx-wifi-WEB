@@ -1,4147 +1,1019 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>GLAD FX WIFI</title>
-<link rel="stylesheet" href="./css/loader.css" />
-<script src="html5-qrcode.min.js"></script>
-<style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family: "Segoe UI", Arial, sans-serif;
-}
 
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Simultaneous Voucher Reports</title>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
 
 body{
-  background:#0b0f14;
-  color:#fff;
-  display:flex;
-  justify-content:center;
-  padding:10px;
-}
 
-
-/* Container */
-.container{
-  width:100%;
-  max-width:420px; /* flexible instead of fixed */
-}
-
-.card{
-  background:#0f1720;
-  border-radius:20px;
-  padding:clamp(14px, 3vw, 20px); /* responsive padding */
-  box-shadow:0 10px 40px rgba(0,255,150,0.08);
-}
-
-/* Title */
-/* Title */
-.title{
-  text-align:center;
-  font-size:clamp(20px, 7vw, 26px);
-  font-weight:600;
-  margin-bottom:14px;
-  color:#6ee7b7;
-}
-
-/* Notice */
-.notice{
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:12px;
-  padding:10px;
-  text-align:center;
-  margin-bottom:14px;
-  background:rgba(255,255,255,0.03);
-}
-
-.notice p{
-  color:#ff5c5c;
-  font-weight:600;
-  font-size:13px;
-}
-
-.notice span{
-  display:block;
-  margin-top:4px;
-  font-size:12px;
-  color:#9ca3af;
-}
-
-
-/* login-tabs */
-.login-tabs{
-  display:flex;
-  background:#111827;
-  border-radius:20px;
-  padding:4px;
-  margin-bottom:12px;
-}
-
-.tab-btn{
-  flex:1;
-  text-align:center;
-  padding:10px;
-  border-radius:16px;
-  font-size:15px;
-  color:hsl(0, 22%, 96%);
-  cursor:pointer;
-}
-
-.tab-btn.active{
-  color:#4ade80;
-  border-bottom:2px solid #4ade80;
-}
-/* TAB CONTENT WRAPPER */
-.tab-content{
-  position:relative;
-  min-height:140px; /* prevents jumping */
-}
-
-/* ALL TABS */
-.tab-pane{
-  display:none;
-  animation:fadeTab 0.25s ease;
-}
-
-/* ACTIVE TAB */
-.tab-pane.active{
-  display:block;
-}
-
-/* SMOOTH SWITCH */
-@keyframes fadeTab{
-  from{
-    opacity:0;
-    transform:translateY(6px);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-/* Input */
-.input{
-  width:100%;
-  padding:10px;
-  border-radius:20px;
-  border:none;
-  outline:none;
-  background:#e5e7eb;
-  color:#000;
-  text-align:center;
-  margin-bottom:12px;
-  font-size:13px;
-}
-
-/* Connect Button */
-.connect-btn{
-  width:100%;
-  padding:11px;
-  border:none;
-  border-radius:22px;
-  font-size:15px;
-  font-weight:bold;
-  color:#141313;
-  cursor:pointer;
-  background: linear-gradient(135deg,#4ade80,#4ade80);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:6px;
-  box-shadow:0 6px 15px rgba(0,0,0,0.25);
-  margin-top: 10px;
-  margin-bottom:16px;
-}
-
-/* Section title */
-.section-title{
-  text-align:center;
-  font-size:11px;
-  color:#9ca3af;
-  margin-bottom:10px;
-}
-
-/* PLAN CARD - PREMIUM LOOK */
-.plan{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px;
-  border-radius:14px;
-  margin-bottom:10px;
-  background:linear-gradient(145deg,#0f1720,#0c131a);
-  border:1px solid rgba(255,255,255,0.05);
-  transition:0.25s ease;
-  position:relative;
-  overflow:hidden;
-}
-
-/* subtle glow */
-.plan::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(120deg,transparent,rgba(74,222,128,0.08),transparent);
-  opacity:0;
-  transition:0.3s;
-}
-
-/* hover effect */
-.plan:hover{
-  transform:translateY(-2px);
-  border-color:rgba(74,222,128,0.4);
-  box-shadow:0 8px 25px rgba(0,255,150,0.08);
-}
-
-.plan:hover::before{
-  opacity:1;
-}
-
-/* PLAN INFO LAYOUT */
-.plan-info{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-
-/* PRICE - MAIN FOCUS */
-.plan-price{
-  font-size:16px;
-  font-weight:700;
-  color:#4ade80;
-  letter-spacing:0.3px;
-}
-
-/* PLAN NAME */
-.plan-name{
-  font-size:13px;
-  font-weight:600;
-  color:#ffffff;
-}
-
-/* SUBTEXT */
-.plan-sub{
-  font-size:11px;
-  color:#9ca3af;
-}
-
-/* SELECT BUTTON - IMPROVED */
-.plan button{
-  background:linear-gradient(135deg,#4ade80,#22c55e);
-  border:none;
-  padding:8px 14px;
-  border-radius:10px;
-  font-weight:600;
-  font-size:12px;
-  cursor:pointer;
-  color:#022c22;
-  transition:0.25s;
-  box-shadow:0 4px 10px rgba(0,0,0,0.3);
-  z-index: 100;
-}
-
-.plan button:hover{
-  transform:scale(1.05);
-  box-shadow:0 6px 18px rgba(74,222,128,0.3);
-}
-
-/* Floating button */
-.theme-toggle{
-  position:fixed;
-  bottom:15px;
-  right:15px;
-  background:#111827;
-  border-radius:50%;
-  width:38px;
-  height:38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 0 8px rgba(255,255,255,0.08);
-  font-size:14px;
-}
-
-/* Voucher Box */
-.voucher-box{
-  margin-bottom:14px;
-}
-
-.voucher-box label{
-  font-size:12px;
-  color:#9ca3af;
-  display:block;
-  margin-bottom:6px;
-}
-
-/* Input Wrapper */
-.input-wrapper{
-  display:flex;
-  align-items:center;
-  background:#111827;
-  border-radius:14px;
-  padding:18px 20px;
-  border:1px solid #4ade80;
-  transition:0.3s;
-}
-
-/* Icon */
-.input-wrapper .icon{
-  margin-right:8px;
-  font-size:14px;
-  opacity:0.7;
-}
-
-/* Input */
-.input-wrapper input{
-  border:none;
-  outline:none;
-  background:transparent;
-  color:#fff;
-  width:100%;
-  font-size:13px;
-}
-
-/* Focus effect */
-.input-wrapper:focus-within{
-  border-color:#4ade80;
-  box-shadow:0 0 10px rgba(74,222,128,0.3);
-}
-
-/* Helper text */
-.voucher-box small{
-  font-size:10px;
-  color:#6b7280;
-  margin-top:4px;
-  display:block;
-}
-
-.modal{
-    position:fixed;
-    inset:0;
-    display:none;
-    justify-content:center;
-
-    align-items:flex-start;
-
-    overflow-y:auto;
+    margin:0;
 
     padding:20px;
 
-    z-index:9999;
-}
-
-.modal-content{
-  width:95%;
-  max-width:480px;
-  background:linear-gradient(145deg,#0f1720,#0b1117);
-  border-radius:20px;
-  margin:auto 0;
-  box-shadow:0 20px 50px rgba(0,0,0,0.6);
-  animation:fadeUp 0.3s ease;
-   max-height:90vh;
-    overflow-y:auto;
-}
-
-/* HEADER */
-.modal-header{
-  text-align:center;
-  margin-bottom:15px;
-}
-
-.modal-header h3{
-  color:#4ade80;
-  font-size:20px;
-  margin-bottom:4px;
-}
-
-.modal-header span{
-  color:#9ca3af;
-  font-size:16px;
-}
-
-/* INPUT */
-.phone-input-wrapper{
-  background:#111827;
-  border-radius:12px;
-  border:1px solid rgba(74,222,128,0.4);
-  padding:10px;
-  margin-bottom:12px;
-}
-
-.phone-input-wrapper input{
-  width:100%;
-  border:none;
-  outline:none;
-  background:transparent;
-  color:#fff;
-  font-size:14px;
-  text-align:center;
-}
-
-/* SAVED NUMBERS */
-.saved-numbers{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-bottom:10px;
-}
-
-.saved-numbers span{
-  background:#111827;
-  border:1px solid rgba(255,255,255,0.08);
-  padding:8px 15px;
-  border-radius:28px;
-  font-size:17px;
-  cursor:pointer;
-  transition:0.2s;
-}
-
-/* 🔥 ACTIVE (selected number) */
-.saved-numbers span.active-number{
-  background:#4ade80;
-  color:#022c22;
-  font-weight:600;
-  border-color:#4ade80;
-  box-shadow:0 0 10px rgba(74,222,128,0.4);
-}
-
-/* hover */
-.saved-numbers span:hover{
-  transform:scale(1.05);
-}
-
-/* PAY BUTTON */
-.pay-btn{
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:14px;
-  background:linear-gradient(135deg,#4ade80,#22c55e);
-  font-weight:bold;
-  font-size:18px;
-  color:#022c22;
-  cursor:pointer;
-  margin-bottom:10px;
-  transition:0.25s;
-}
-
-.pay-btn:hover{
-  transform:scale(1.03);
-  box-shadow:0 8px 25px rgba(74,222,128,0.3);
-}
-
-/* CLOSE */
-.close-btn{
-  background:none;
-  border:none;
-  color:#0852d2;
-  font-size:20px;
-  cursor:pointer;
-  display:block;
-  margin:auto;
-}
-
-/* STATUS */
-#paymentStatus{
-  text-align:center;
-  font-size:25px;
-  margin-bottom:10px;
-  color:#d1b906;
-}
-
-/* ANIMATION */
-@keyframes fadeUp{
-  from{opacity:0; transform:translateY(20px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-.close-btn{
-  background:none;
-  border:none;
-  color:#ed0606;
-  font-size:17px;
-  cursor:pointer;
-} 
-
-#paymentStatus{
-  margin-top:10px;
-  font-size:12px;
-  color:#9ca3af;
-}
-
-/* Loader */
-.loader{
-  text-align:center;
-  font-size:15px;
-  color:#5a5d61;
-}
-/* ERROR MESSAGE - PROFESSIONAL UI */
-.error-message{
-  display:none;
-  align-items:flex-start;
-  gap:10px;
-  background:rgba(255, 92, 92, 0.08);
-  border:1px solid rgba(255, 92, 92, 0.25);
-  border-left:4px solid #ff5c5c;
-  color:#ff9b9b;
-  padding:12px 10px;
-  border-radius:12px;
-  margin-bottom:14px;
-  font-size:17px;
-  line-height:1.4;
-  backdrop-filter: blur(6px);
-  box-shadow:0 4px 15px rgba(255, 92, 92, 0.08);
-  animation:fadeSlide 0.35s ease;
-}
-
-/* ACTIVE */
-.error-message.active{
-  display:flex;
-}
-
-/* ICON */
-.error-message i{
-  font-size:16px;
-  color:#ff5c5c;
-  margin-top:2px;
-  flex-shrink:0;
-}
-
-/* TEXT */
-.error-message span{
-  flex:1;
-}
-
-/* ANIMATION */
-@keyframes fadeSlide{
-  from{
-    opacity:0;
-    transform:translateY(-6px);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-.phone-hint{
-  font-size:13px;
-  color:#c9c908;
-  text-align:center;
-  margin-bottom:8px;
-  animation:fadeHint 0.3s ease;
-}
-
-@keyframes fadeHint{
-  from{opacity:0; transform:translateY(-5px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-.click-to-call{
-  color:#4ade80;
-  font-weight:600;
-  text-decoration:underline;
-  cursor:pointer;
-  transition:0.2s;
-}
-
-.click-to-call:hover{
-  color:#22c55e;
-  text-shadow:0 0 6px rgba(74,222,128,0.6);
-}
-
-.expired-box{
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%) scale(0.9);
-  width: 90%;
-  max-width: 400px;
-  max-height: 70vh;
-  overflow-y: auto;
-
-  background: rgba(20,20,30,0.9);
-  backdrop-filter: blur(10px);
-
-  border-radius: 16px;
-  padding: 15px;
-
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-  display: none;
-  z-index: 9999;
-
-  color: #fff;
-}
-
-.expired-box.active{
-  display: block;
-  transform: translateX(-50%) scale(1);
-}
-
-.expired-header{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.expired-header h3{
-  font-size: 16px;
-  color: #ff7b7b;
-}
-
-.expired-header button{
-  background: none;
-  border: none;
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.expired-item{
-  background: rgba(255,255,255,0.05);
-  border-left: 3px solid #ff5c5c;
-  padding: 10px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-
-.expired-code{
-  font-weight: bold;
-  color: #f87171;
-}
-
-.expired-time{
-  font-size: 12px;
-  color: #aaa;
-  margin-top: 4px;
-}
-
-/* FIXED BOX SIZE */
-.ads-box{
-  padding:12px;
-  height:48px; /* 🔥 FIXED HEIGHT (NO RESIZE) */
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
-/* WORD STYLE */
-.ads-word{
-  display:inline-block;
-  opacity:0;
-  transform:translateY(8px);
-  margin:0 3px;
-  color:#e5e7eb;
-  font-size:13px;
-  transition:all 0.4s ease;
-}
-
-/* SHOW */
-.ads-word.show{
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* HIDE */
-.ads-word.hide{
-  opacity:0;
-  transform:translateY(-8px);
-}
-
-/* CALL BUTTON */
-.call-btn{
-  position: fixed;
-  bottom: 20px;
-  right: 16px;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#02220e,#065222);
-  color: #022c22;
-  font-size: 22px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  box-shadow:0 8px 25px rgba(0,255,150,0.25);
-  z-index: 999;
-  transition: all 0.3s ease;
-}
-
-/* HOVER */
-.call-btn:hover{
-  transform: scale(1.1);
-}
-
-/* 🔥 MOVE UP WHEN NEAR BOTTOM */
-.call-btn.up{
-  bottom: 27%;
-}
-
-.call-btn::after{
-  content:"";
-  position:absolute;
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  background:#4ade80;
-  opacity:0.4;
-  animation:pulse 1.8s infinite;
-  z-index:-1;
-}
-
-@keyframes pulse{
-  0%{ transform:scale(1); opacity:0.5; }
-  70%{ transform:scale(1.6); opacity:0; }
-  100%{ opacity:0; }
-}
-
-/* =========================
-   APP HEADER
-========================= */
-
-.app-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  padding-bottom:16px;
-  margin-bottom:16px;
-
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
+    background:#0b0f14;
 
-.app-header-left{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.app-logo{
-  width:48px;
-  height:48px;
-
-  border-radius:14px;
-
-  overflow:hidden;
-
-  background:#111827;
-
-  border:1px solid rgba(255,255,255,.08);
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.app-logo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.app-info{
-  display:flex;
-  flex-direction:column;
-}
-
-.app-title{
-  font-size:15px;
-  font-weight:700;
-  color:#4ade80;
-  letter-spacing:.3px;
-}
-
-.app-subtitle{
-  font-size:11px;
-  color:#9ca3af;
-}
-
-.app-user{
-  width:48px;
-  height:48px;
-
-  border-radius:50%;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  background:linear-gradient(
-    135deg,
-    #4ade80,
-    #22c55e
-  );
-
-  color:#022c22;
-
-  font-size:22px;
-  font-weight:bold;
-
-  cursor:pointer;
-
-  box-shadow:
-  0 8px 20px rgba(74,222,128,.3);
-
-  transition:.25s;
-}
-
-.app-user:hover{
-  transform:scale(1.08);
-}
-
-.app-user:active{
-  transform:scale(.96);
-}
-.app-header{
-  position:fixed;
-  top:0;
-  left:50%;
-  transform:translateX(-50%);
-
-  width:100%;
-  max-width:420px;
-
-  z-index:9999;
-
-  background:#0f1720;
-
-  padding:14px;
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-.card{
-  padding-top:80px;
-}
-
-/* Prevent content from hiding behind nav */
-body{
-    margin:0;
-    padding-bottom:90px;
-    font-family:system-ui,sans-serif;
-}
-
-/* ======================
-   PREMIUM BOTTOM NAV
-====================== */
-
-.bottom-nav{
-    position:fixed;
-    left:50%;
-    bottom:0px;
-    transform:translateX(-50%);
-
-    width:calc(100% - 20px);
-    max-width:400px;
-
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-
-    padding:10px;
-
-    /* premium solid glass look */
-    background:
-        linear-gradient(
-            180deg,
-            rgba(22,28,38,.98),
-            rgba(12,18,28,.98)
-        );
-
-    border:1px solid rgba(255,255,255,.06);
-
-    border-radius:22px;
-
-    /* outer shadow */
-    box-shadow:
-        0 12px 35px rgba(0,0,0,.45),
-
-        /* green ambient glow */
-        0 0 25px rgba(74,222,128,.06),
+    color:#fff;
 
-        /* subtle top highlight */
-        inset 0 1px 0 rgba(255,255,255,.08),
-
-        /* subtle bottom depth */
-        inset 0 -1px 0 rgba(0,0,0,.3);
-
-    z-index:9999;
-}
-
-.nav-item{
-    position:relative;
-    cursor:pointer;
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-
-    gap:4px;
-
-    width:65px;
-    height:55px;
-
-    text-decoration:none;
-    color:hsl(240, 10%, 96%);
-
-    border-radius:16px;
-
-    transition:.3s ease;
-}
-
-.nav-item .icon{
-    font-size:20px;
-    opacity:1;
-}
-
-.nav-item .label{
-    font-size:10px;
-    opacity:1;
-    font-weight:500;
-}
-
-.nav-item:hover{
-    transform:translateY(-3px);
-}
-.nav-item.active{
-    color:#4ade80;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(74,222,128,.10),
-            rgba(74,222,128,.03)
-        );
-}
-
-.nav-item.active::before{
-    content:"";
-    position:absolute;
-    top:-6px;
-
-    width:6px;
-    height:6px;
-
-    background:#4ade80;
-    border-radius:50%;
-
-    box-shadow:0 0 12px #4ade80;
-}
-
-.nav-item.active .icon{
-    transform:translateY(-2px) scale(1.15);
-    text-shadow:0 0 12px rgba(74,222,128,.6);
-}
-
-/* Remove blue tap highlight */
-*{
-    -webkit-tap-highlight-color:transparent;
-}
-
-.qr-popup{
-
-    position:fixed;
-    inset:0;
-
-    background:rgba(7,15,30,.78);
-
-    backdrop-filter:blur(8px);
-
-    display:none;
-
-    justify-content:center;
-    align-items:center;
-
-    z-index:999999;
-
+    font-family:
+        Arial,
+        "Segoe UI",
+        sans-serif;
 }
 
-.qr-popup.show{
-
-    display:flex;
-
-    animation:fadeQR .35s ease;
-
-}
-
-.qr-popup-card{
-
-    width:92%;
-    max-width:380px;
-
-    background:linear-gradient(180deg,#18314d,#102337);
-
-    border-radius:22px;
-
-    padding:28px;
-
-    text-align:center;
-
-    box-shadow:0 20px 60px rgba(0,0,0,.45);
-
-}
+.container{
 
-.qr-success{
+    width:100%;
 
-    width:90px;
-    height:90px;
+    max-width:900px;
 
     margin:auto;
+}
 
-    border-radius:50%;
+.header{
 
-    background:#22c55e;
+    background:#0f1720;
 
-    color:white;
+    border:1px solid rgba(255,255,255,.08);
 
-    font-size:48px;
+    border-radius:18px;
+
+    padding:20px;
+
+    margin-bottom:18px;
+}
+
+.header h1{
+
+    margin:0;
+
+    font-size:22px;
+}
+
+.header p{
+
+    margin:7px 0 0;
+
+    color:#9ca3af;
+
+    font-size:13px;
+}
+
+.status{
+
+    margin-top:15px;
+
+    padding:10px 12px;
+
+    border-radius:10px;
+
+    background:#111827;
+
+    color:#9ca3af;
+
+    font-size:13px;
+}
+
+.status.ok{
+
+    color:#4ade80;
+}
+
+.status.error{
+
+    color:#ff6b6b;
+}
+
+#reports{
 
     display:flex;
 
-    justify-content:center;
-    align-items:center;
+    flex-direction:column;
 
-    margin-bottom:20px;
-
-    animation:pop .5s;
-
+    gap:14px;
 }
 
-.qr-popup h2{
+.report{
 
-    margin-bottom:10px;
+    background:#0f1720;
 
-    color:white;
+    border:1px solid rgba(255,255,255,.08);
 
-}
-
-.qr-subtitle{
-
-    color:#b8c7d9;
-
-    margin-bottom:20px;
-
-}
-
-.qr-voucher{
-
-    background:#0c1b2d;
-
-    border:2px dashed #4ade80;
-
-    border-radius:12px;
+    border-radius:18px;
 
     padding:18px;
 
-    color:#4ade80;
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.2);
+}
+
+.report-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:10px;
+
+    margin-bottom:15px;
+}
+
+.voucher{
 
     font-size:20px;
 
-    font-weight:bold;
-
-    word-break:break-word;
-
-    margin-bottom:18px;
-
-}
-
-.qr-note{
-
-    font-size:14px;
-
-    color:#9fb4c8;
-
-    margin-bottom:25px;
-
-}
-
-.qr-connect-btn{
-
-    width:100%;
-
-    border:none;
-
-    border-radius:12px;
-
-    padding:15px;
-
-    background:#22c55e;
-
-    color:white;
-
-    font-size:17px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-}
-
-.qr-connect-btn:hover{
-
-    background:#16a34a;
-
-}
-
-.qr-close-btn{
-
-    margin-top:12px;
-
-    width:100%;
-
-    border:none;
-
-    border-radius:12px;
-
-    padding:13px;
-
-    background:#23374f;
-
-    color:white;
-
-    cursor:pointer;
-
-}
-
-
-/* ===========================
-   QR CAMERA BUTTON
-=========================== */
-
-.scan-btn-header{
-
-    position:relative;
-
-    width:50px;
-    height:50px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:16px;
-
-    cursor:pointer;
+    font-weight:700;
 
     color:#4ade80;
 
-    background:
-
-        linear-gradient(
-            145deg,
-            #182430,
-            #101820
-        );
-
-    border:1px solid rgba(74,222,128,.18);
-
-    box-shadow:
-
-        inset 0 1px 0 rgba(255,255,255,.05),
-
-        0 8px 18px rgba(0,0,0,.45),
-
-        0 0 18px rgba(74,222,128,.10);
-
-    transition:.3s;
+    word-break:break-all;
 }
 
-.scan-btn-header:hover{
+.badge{
 
-    transform:translateY(-2px);
+    flex-shrink:0;
 
-    border-color:#4ade80;
+    padding:6px 9px;
 
-    box-shadow:
+    border-radius:20px;
 
-        0 12px 28px rgba(0,0,0,.45),
+    font-size:10px;
 
-        0 0 25px rgba(74,222,128,.25);
+    font-weight:700;
 
+    background:rgba(255,92,92,.12);
+
+    color:#ff6b6b;
 }
 
-.scan-btn-header:active{
+.badge.resolved{
 
-    transform:scale(.95);
+    background:rgba(74,222,128,.12);
 
+    color:#4ade80;
 }
 
-.scan-btn-header svg{
+.error-box{
 
-    z-index:2;
+    background:rgba(255,92,92,.07);
 
-}
-
-.scan-ring{
-
-    position:absolute;
-
-    inset:6px;
-
-    border:1px solid rgba(74,222,128,.25);
+    border:1px solid rgba(255,92,92,.15);
 
     border-radius:12px;
 
-    animation:scanPulse 2s infinite;
+    padding:12px;
 
+    margin-bottom:15px;
 }
 
-@keyframes scanPulse{
+.error-title{
 
-    0%{
+    font-size:10px;
 
-        transform:scale(.9);
+    color:#9ca3af;
 
-        opacity:.7;
+    text-transform:uppercase;
 
+    margin-bottom:5px;
+}
+
+.error-text{
+
+    color:#ff8080;
+
+    font-size:14px;
+
+    line-height:1.4;
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0,1fr));
+
+    gap:8px;
+
+    margin-bottom:16px;
+}
+
+.info{
+
+    background:#111827;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    min-width:0;
+}
+
+.label{
+
+    display:block;
+
+    font-size:10px;
+
+    color:#6b7280;
+
+    margin-bottom:4px;
+
+    text-transform:uppercase;
+}
+
+.value{
+
+    display:block;
+
+    font-size:12px;
+
+    color:#e5e7eb;
+
+    word-break:break-word;
+}
+
+.history{
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    padding-top:14px;
+}
+
+.history-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+.count{
+
+    background:#1f2937;
+
+    color:#4ade80;
+
+    border-radius:20px;
+
+    padding:3px 8px;
+
+    font-size:10px;
+}
+
+.attempt{
+
+    background:#111827;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    margin-bottom:7px;
+
+    border-left:3px solid #4ade80;
+}
+
+.attempt-time{
+
+    font-size:11px;
+
+    color:#4ade80;
+
+    margin-bottom:4px;
+}
+
+.attempt-voucher{
+
+    font-size:11px;
+
+    color:#d1d5db;
+
+    margin-bottom:3px;
+}
+
+.attempt-error{
+
+    font-size:11px;
+
+    color:#9ca3af;
+}
+
+.empty{
+
+    text-align:center;
+
+    padding:50px 20px;
+
+    background:#0f1720;
+
+    border-radius:18px;
+
+    color:#9ca3af;
+}
+
+.empty strong{
+
+    display:block;
+
+    color:#fff;
+
+    margin-bottom:6px;
+}
+
+.loading{
+
+    text-align:center;
+
+    padding:40px;
+
+    color:#9ca3af;
+}
+
+@media(max-width:600px){
+
+    body{
+        padding:10px;
     }
 
-    70%{
-
-        transform:scale(1.05);
-
-        opacity:.2;
-
+    .info-grid{
+        grid-template-columns:1fr;
     }
 
-    100%{
-
-        transform:scale(.9);
-
-        opacity:.7;
-
+    .report-header{
+        flex-direction:column;
     }
 
 }
 
-
-@keyframes pop{
-
-0%{
-
-transform:scale(.5);
-
-opacity:0;
-
-}
-
-100%{
-
-transform:scale(1);
-
-opacity:1;
-
-}
-
-}
-
-@keyframes fadeQR{
-
-from{
-
-opacity:0;
-
-}
-
-to{
-
-opacity:1;
-
-}
-
-}
 </style>
 
 </head>
+
 <body>
 
-  <div id="qrDetectedPopup" class="qr-popup">
-
-    <div class="qr-popup-card">
-
-        <div class="qr-success">
-            ✓
-        </div>
-
-        <h2>Voucher Scanned</h2>
-
-        <p class="qr-subtitle">
-            Your QR code has been scanned successfully.
-        </p>
-
-        <div class="qr-voucher" id="qrVoucherText">
-            ----------
-        </div>
-
-        <p class="qr-note">
-            Your voucher has been securely saved and is ready to connect.
-        </p>
-
-        <button class="qr-connect-btn" onclick="connectQRVoucher()">
-            🚀 Connect Now
-        </button>
-
-        <button class="qr-close-btn" onclick="closeQRPopup()">
-            Continue Editing
-        </button>
-
-    </div>
-
-</div>
-
-<div id="autoLoader">
-    <div>
-        <div class="spinner"></div>
-        <h3 id="loaderTitle"></h3>
-        <p id="loaderText" style="opacity:.85;font-size:14px"></p>
-    </div>
-</div>
-
-
 <div class="container">
-  <div class="card">
 
-    <!-- <div class="logo">
-      <img src="https://via.placeholder.com/120" alt="logo">
-    </div> -->
+    <div class="header">
 
-<div class="app-header">
+        <h1>Simultaneous Voucher Reports</h1>
 
-  <div class="app-header-left">
+        <p>
+            Monitor vouchers that are being rejected because
+            of simultaneous-use limits.
+        </p>
 
-    <div class="app-logo">
-      <img src="/img/GLAD-AFX-LG.jpg" alt="GLAD FX WIFI">
-    </div>
-
-    <div class="app-info">
-
-      <div class="app-title">
-        GLAD FX WiFi • africa
-      </div>
-
-      <!-- only the text -->
-      <div class="header-ads">
-        <div id="adsText"></div>
-      </div>
+        <div
+            id="connectionStatus"
+            class="status"
+        >
+            Connecting to Firestore...
+        </div>
 
     </div>
 
-  </div>
 
-<div class="scan-btn-header"
-      onclick="openQRScanner()"
-     title="Scan Voucher">
+    <div id="reports">
 
-    <div class="scan-ring"></div>
+        <div class="loading">
+            Loading reports...
+        </div>
 
-    <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none">
-
-        <path
-            d="M9 5L10.5 3h3L15 5h3a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h3z"
-
-            stroke="currentColor"
-
-            stroke-width="2"
-
-            stroke-linejoin="round"/>
-
-        <circle
-            cx="12"
-            cy="12"
-            r="3.5"
-
-            stroke="currentColor"
-
-            stroke-width="2"/>
-
-    </svg>
-
-</div>
-</div>
-    <!-- TABS -->
- <div class="login-tabs">
-  <div class="tab-btn active" data-tab="voucher">Voucher</div>
-  <div class="tab-btn" data-tab="find">Find Voucher</div>
-  <!-- <div class="tab-btn" data-tab="user">User</div> -->
-</div>
-<div id="errorMessage" class="error-message">
-  <i>⚠️</i>
-  <span id="errorText"></span>
-</div>
-<div class="tab-content">
-
-  <!-- VOUCHER -->
-  <form id="voucherTab" class="tab-pane active">
-    <div class="voucher-box">
-      <label>Enter Voucher Code</label>
-
-      <div class="input-wrapper">
-        <span class="icon">🎟️</span>
-        <input id="voucherInput" type="text" placeholder="Enter voucher code here">
-      </div>
-
-      <button type="button" onclick="loginWithVoucher()" class="connect-btn">
-        CONNECT NOW
-      </button>
     </div>
-  </form>
-
-  <!-- FIND -->
-  <form id="findTab" class="tab-pane"
-        action="https://voucher.netbill.ngtechug.com:8443/voucher_lookup.php"
-        method="post"
-        onsubmit="onFindVoucher()">
-
-    <input type="hidden" class="company-id" name="company_id">
-    <input type="hidden" name="mac" value="$(mac)">
-    <input type="hidden" name="ip" value="$(ip)">
-    <input type="hidden" name="mikrotik_id" value="$(identity)">
-    <input type="hidden" name="device_uid" class="device-uid">
-    <input type="hidden" name="device_fp" class="device-fp">
-
-    <div class="voucher-box">
-       <span style="font-size:16px; color:hsl(223, 18%, 92%); margin-bottom:6px; display:block;">Find voucher which you bought but did not use or get connected with it</span>
-      <label>Enter Phone Number</label>
-      <div class="input-wrapper">
-        <span class="icon">📱</span>
-        <input 
-           type="text" 
-           name="phone" 
-           placeholder="07XXXXXXXX" 
-           class="has-tip"
-           required>
-
-      </div>
-
-      <button type="submit" class="connect-btn">FIND VOUCHER</button>
-    </div>
-  </form>
-
-  <!-- USER -->
-  <form id="userTab" class="tab-pane" method="post" action="$(link-login-only)">
-    <input type="hidden" name="dst" value="$(link-orig)">
-    <input type="hidden" name="popup" value="true">
-
-    <div class="voucher-box">
-      <label>Username</label>
-
-      <div class="input-wrapper">
-        <span class="icon">👤</span>
-        <input type="text" name="username" placeholder="Username">
-      </div>
-    </div>
-
-    <div class="voucher-box">
-      <label>Password</label>
-
-      <div class="input-wrapper">
-        <span class="icon">🔒</span>
-        <input type="password" name="password" placeholder="Password">
-      </div>
-    </div>
-
-    <button type="submit" class="connect-btn">CONNECT</button>
-  </form>
 
 </div>
 
-</div>
-
-    <!-- PAYMENT MODAL -->
-<div id="paymentModal" class="modal">
-  <div class="modal-content">
-
-    <!-- HEADER -->
-    <div class="modal-header">
-      <div class="modal-header">
-      <h3 id="modalPlanHeader">GLAD FX Wi-Fi<span id="modalDuration"></span></h3>
-      </div>
-      
-      <span id="modalPrice">UGX 0</span>
-    </div>
-
-    <div id="phoneHint" class="phone-hint" style="display:none;">
-      Enter your phone number to pay
-    </div>
-
-    <!-- SAVED NUMBERS -->
-    <div id="savedNumbers" class="saved-numbers"></div>
-
-    <!-- INPUT -->
-    <div class="phone-input-wrapper">
-      <input id="phoneInput" type="text" >
-    </div>
-
-    <!-- BUTTON -->
-    <button onclick="startPayment()" class="pay-btn">
-      💳 Pay Now
-    </button>
-
-    <!-- STATUS -->
-    <div id="paymentStatus"></div>
-
-    <!-- CLOSE -->
-    <button onclick="closeModal()" class="close-btn">Cancel</button>
-
-  </div>
-</div>
-
-<!-- <a href="tel:0756746233" id="callBtn" class="call-btn">
-  📞
-</a> -->
-
-<div id="expiredBox" class="expired-box">
-  <div class="expired-header">
-    <h3>Expired Vouchers</h3>
-    <button onclick="hideExpiredVouchers()">✕</button>
-  </div>
-
-  <div id="expiredList" class="expired-list"></div>
-</div>
-
-    <!-- PLANS -->
-    <div class="section-title">
-      Select a package 
-    </div>
-
-     <div id="plansContainer">
-      <div class="loader">Loading plans...</div>
-    </div>
-
-  </div>
-</div>
-
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
-
-  <a class="nav-item active">
-    <span class="icon">🏠</span>
-    <span class="label">Wi-Fi</span>
-  </a>
-
-  <a href="support.html" class="nav-item">
-    <span class="icon">💬</span>
-    <span class="label">Learn</span>
-  </a>
-
-  <a href="/FINAL/GLADFX-WIFI/UserProfile.html" class="nav-item">
-    <span class="icon">👤</span>
-    <span class="label">Profile</span>
-  </a>
-
-</nav>
 
 <script>
-  const input = document.getElementById("phoneInput");
-const modal = document.querySelector(".modal-content");
 
-input.addEventListener("focus", () => {
-    modal.style.transform = "translateY(-80px)";
-});
-
-input.addEventListener("blur", () => {
-    modal.style.transform = "";
-});
-const nav = document.querySelector(".bottom-nav");
-
-if (window.visualViewport) {
-
-    const initialHeight = window.visualViewport.height;
-
-    function updateNav() {
-
-        const keyboardOpen =
-            window.visualViewport.height < initialHeight - 120;
-
-        if (keyboardOpen) {
-            nav.style.display = "none";
-        } else {
-            nav.style.display = "flex";
-        }
-
-    }
-
-    visualViewport.addEventListener("resize", updateNav);
-
-}
-
- let qrReader;
-function openQRScanner() {
-
-    // Current captive portal URL
-    const returnUrl = encodeURIComponent(window.location.href);
-
-    // Pass it to the scanner page
-    const url =
-        "https://glad-fx-africa.onrender.com/QRCode.html?return=" +
-        returnUrl;
-
-    const ua = navigator.userAgent || "";
-
-    const isAndroid = /Android/i.test(ua);
-    const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-    const isInApp =
-        /FBAN|FBAV|Instagram|Line|TikTok|Messenger|wv/i.test(ua);
-
-    if (isInApp) {
-
-        if (isAndroid) {
-
-            window.location.href =
-                "intent://" +
-                url.replace(/^https?:\/\//, "") +
-                "#Intent;scheme=https;package=com.android.chrome;end";
-
-            setTimeout(function () {
-                window.location.href = url;
-            }, 1500);
-
-        } else if (isIOS) {
-
-            alert("For the best experience, tap Share → Open in Safari.");
-
-            window.location.href = url;
-
-        } else {
-
-            window.location.href = url;
-
-        }
-
-    } else {
-
-        window.location.href = url;
-
-    }
-
-}
-
-function getVoucherFromUrl() {
-    try {
-        const params = new URLSearchParams(window.location.search);
-
-        // Support both ?voucher= and ?v=
-        let voucher = params.get("voucher") || params.get("v");
-
-        if (!voucher) return null;
-
-        voucher = voucher.trim().replace(/\s+/g, "");
-
-        return voucher || null;
-    } catch (e) {
-        return null;
-    }
-}
-
-let qrVoucherDetected = null;
-
-function showQRPopup(voucher){
-
-    qrVoucherDetected = voucher;
-
-    document.getElementById("qrVoucherText").textContent = voucher;
-
-    document
-        .getElementById("qrDetectedPopup")
-        .classList.add("show");
-
-}
-
-function closeQRPopup(){
-
-    document
-        .getElementById("qrDetectedPopup")
-        .classList.remove("show");
-
-}
-
-function connectQRVoucher(){
-
-    if(!qrVoucherDetected)
-        return;
-
-    document.getElementById("voucherInput").value =
-        qrVoucherDetected;
-
-    closeQRPopup();
-
-    loginWithVoucher();
-
-}
-
-var messages = [
-  "FAST UNLIMITED STABLE $ THE BEST 😎",
-];
-
-window.addEventListener("scroll", function(){
-
-  const btn = document.getElementById("callBtn");
-
-  if(!btn) return;
-
-  const scrollTop = window.scrollY;
-  const windowHeight = window.innerHeight;
-  const docHeight = document.body.scrollHeight;
-
-  // distance from bottom
-  const fromBottom = docHeight - (scrollTop + windowHeight);
-
-  // 🔥 when user is near bottom (150px)
-  if(fromBottom < 50){
-    btn.classList.add("up");
-  }else{
-    btn.classList.remove("up");
-  }
-
-});
-
-var adsBox = document.getElementById("adsText");
-var adsContainer = document.querySelector(".header-ads");
-var msgIndex = 0;
-
-adsBox.onclick = function(){
-  var words = document.querySelectorAll(".ads-word");
-  words.forEach(w => w.style.transition = "none");
-};
-/* SHOW MESSAGE */
-function showMessage(text){
-
-    adsBox.innerHTML = "";
-
-    if(adsContainer){
-        adsContainer.classList.add("active");
-    }
-
-    var words = text.split(" ");
-
-    words.forEach(function(word,i){
-
-        var span = document.createElement("span");
-        span.className = "ads-word";
-        span.innerText = word;
-
-        if(word.toLowerCase().includes("voucher")){
-            span.style.color = "#4ade80";
-            span.style.fontWeight = "600";
-        }
-
-        adsBox.appendChild(span);
-
-        setTimeout(()=>{
-            span.classList.add("show");
-        },i*200);
-    });
-
-    var displayTime=Math.max(9000,words.length*250);
-
-    setTimeout(hideWords,displayTime);
-}
-
-/* HIDE MESSAGE */
-function hideWords(){
-
-  var spans = adsBox.querySelectorAll(".ads-word");
-
-  spans.forEach(function(span, i){
-    setTimeout(function(){
-      span.classList.add("hide");
-    }, i * 80);
-  });
-
-  setTimeout(function(){
-    msgIndex = (msgIndex + 1) % messages.length;
-    showMessage(messages[msgIndex]);
-  }, 1500);
-}
-
-/* INIT */
-showMessage(messages[msgIndex]);
-</script>
-
-<script>
-var NAS_ID = "$(identity)";
-
-if(!NAS_ID || NAS_ID === "$(identity)"){
-  NAS_ID = "GLADFXWI-FI01-51";
-}
-let selectedPlan = null;
-var paymentEndpoint = "";
-var statusEndpoint = "";
-
-const voucherTab=document.getElementById('voucherTab');
-const findTab=document.getElementById('findTab');
-const userTab=document.getElementById('userTab');
-
-function onFindVoucher() {
-
-    showLoader(
-        "Finding Voucher…",
-        "Tulinonya vawucha yo. Nsaba olindeko."
-    );
-
-    return true; // allow submit
-}
-
-function showLoader(t,m){
-  document.getElementById('loaderTitle').innerText = t;
-  document.getElementById('loaderText').innerText = m;
-  document.getElementById('autoLoader').style.display = 'flex';
-}
-
-function hideLoader(){
-  document.getElementById('autoLoader').style.display = 'none';
-}
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.onclick = function(){
-
-    // switch tab buttons
-    document.querySelectorAll('.tab-btn')
-      .forEach(b => b.classList.remove('active'));
-
-    this.classList.add('active');
-
-    // switch content
-    document.querySelectorAll('.tab-pane')
-      .forEach(p => p.classList.remove('active'));
-
-    var tabId = this.dataset.tab + "Tab";
-    document.getElementById(tabId).classList.add('active');
-
-    // 🔥 WHEN FIND TAB IS OPENED → PREFILL NUMBER
-      if(this.dataset.tab === "find"){
-
-        var input = document.querySelector('#findTab input[name="phone"]');
-
-        if(input){
-
-            getLastUsedPhone(function(lastPhone){
-
-                if(lastPhone){
-
-                    input.value = lastPhone;
-
-                }
-
-            });
-
-        }
-
-    }
-  };
-});
-
-function isExpiredError(error){
-
-  if(!error) return false;
-
-  error = error.toLowerCase().trim();
-
-  // ✅ Strong positive matches
-    var expiredPatterns = [
-
-    // Expired
-    "expired",
-    "account expired",
-    "voucher expired",
-    "session expired",
-    "user expired",
-
-    // Disabled
-    "disabled",
-    "account disabled",
-    "voucher disabled",
-    "user disabled",
-
-    // Other possible wording
-    "account is disabled",
-    "voucher is disabled",
-    "user is disabled",
-    "account has been disabled",
-    "voucher has been disabled",
-    "user has been disabled"
-
-  ];
-
-  // ❌ Exclusions (VERY IMPORTANT)
-  var ignorePatterns = [
-    "invalid",
-    "not found",
-    "incorrect",
-    "failed",
-    "simultaneous",
-    "already logged",
-    "limit reached"
-  ];
-
-  // 🚫 if contains any ignore word → NOT expired
-  for(var i=0; i<ignorePatterns.length; i++){
-    if(error.includes(ignorePatterns[i])){
-      return false;
-    }
-  }
-
-  // ✅ must contain at least one expired keyword
-  for(var j=0; j<expiredPatterns.length; j++){
-    if(error.includes(expiredPatterns[j])){
-      return true;
-    }
-  }
-
-  return false;
-}
-
-var HAS_ERROR = false;
-
-document.addEventListener('DOMContentLoaded', function(){
-
-  var errMsg = document.getElementById('errorMessage');
-  var errText = document.getElementById('errorText');
-
-  var error = "$(error)";
-
-  // 🔥 Only ignore if it's truly empty or useless
-  if(!error || error.trim() === ""){
-    return;
-  }
-
-  // ❗ DO NOT block "$(error)" — show it if it exists
-  // because some routers fail to replace it correctly
-
-  // ✅ ALWAYS show error
-  if(errText && errMsg){
-    errText.textContent = error;
-    errMsg.classList.add('active');
-    errMsg.style.display = "block";
-  }
-
-  /* =========================================
- REMOVE PHYSICAL VOUCHER IF LOGIN FAILED
+/* =========================================
+   FIREBASE
 ========================================= */
 
-      try{
+var firebaseConfig = {
+
+    apiKey:
+        "AIzaSyC8xRVGEuuVTnMJGj68sxcShz93lUUlUL8",
+
+    authDomain:
+        "glad-afx-wi-fi.firebaseapp.com",
+
+    projectId:
+        "glad-afx-wi-fi",
+
+    storageBucket:
+        "glad-afx-wi-fi.firebasestorage.app",
+
+    messagingSenderId:
+        "1063791537126",
+
+    appId:
+        "1:1063791537126:web:ad43e7b9cd9d305eae8427",
+
+    measurementId:
+        "G-XSM25QWMEK"
+
+};
 
 
-      var pendingPhysical =
-      sessionStorage.getItem(
-          "pending_physical_reward"
-      );
+firebase.initializeApp(firebaseConfig);
+
+var db =
+    firebase.firestore();
 
 
-      if(pendingPhysical === "1"){
+/* =========================================
+   ELEMENTS
+========================================= */
+
+var reportsBox =
+    document.getElementById("reports");
+
+var connectionStatus =
+    document.getElementById("connectionStatus");
 
 
-          console.log(
-              "⚠️ Failed voucher login → removing physical count"
-          );
+/* =========================================
+   ESCAPE HTML
+========================================= */
 
+function escapeHtml(value){
 
-          removePhysicalVoucher();
+    if(value === null ||
+       value === undefined){
 
+        return "—";
 
-          sessionStorage.removeItem(
-              "pending_physical_reward"
-          );
-
-
-      }else{
-
-
-          console.log(
-              "✅ No pending physical reward"
-          );
-
-
-      }
-
-
-      }catch(e){
-
-      console.log(
-      "❌ Physical reward rollback failed",
-      e
-      );
-
-      }
-
-  // ✅ ONLY handle expiry separately
-  console.log("-------------------");
-console.log("Error =", error);
-console.log("Expired =", isExpiredError(error));
-
-  if(isExpiredError(error)){
-       console.log("🔥 Expired voucher detected");
-
-  HAS_ERROR = true;
-
-  try{
-
-    getSavedVoucher(function(v){
-
-    console.log("Voucher =", v);
-
-    if(!v){
-        console.log("❌ No voucher returned");
-        return;
     }
 
-    console.log("Saving expired voucher...");
+    return String(value)
 
-    saveExpiredVoucher(v, error);
+        .replace(/&/g,"&amp;")
 
-    console.log("Calling clearVoucher()");
+        .replace(/</g,"&lt;")
 
-    clearVoucher();
+        .replace(/>/g,"&gt;")
 
-});
-  }catch(e){
+        .replace(/"/g,"&quot;")
 
-    console.log(
-      "❌ Expired/disabled voucher cleanup failed",
-      e
-    );
-
-  }
-
-}
-});
-
-function showError(msg){
-  var box = document.getElementById("errorMessage");
-  var text = document.getElementById("errorText");
-
-  if(!box || !text) return;
-
-  text.innerHTML = msg;
-  box.classList.add("active");
-
-  // auto hide after 6 seconds (optional)
-  setTimeout(function(){
-    box.classList.remove("active");
-  }, 6000);
-}
-
-function hideError(){
-  var box = document.getElementById("errorMessage");
-  if(box) box.classList.remove("active");
-}
-
-function getDeviceContext(){
-
-  // console.log("🔍 Reading MikroTik context...");
-
-  // ===============================
-  // MIKROTIK VARIABLES (INJECTED)
-  // ===============================
-  let mac   = "$(mac)";
-  let ip    = "$(ip)";
-  let nasid = "$(identity)";
-  let login = "$(link-login-only)";
-  let orig  = "$(link-orig)";
-
-  // ===============================
-  // VALIDATION (DETECT BROKEN VALUES)
-  // ===============================
-  const macBroken =
-    !mac || mac === "$(mac)" || mac.includes("Mozilla") || mac.length < 10;
-
-  const ipBroken =
-    !ip || ip === "$(ip)" || ip === "0.0.0.0";
-
-  // ===============================
-  // FALLBACK FROM STORAGE
-  // ===============================
-  if(macBroken){
-    // console.log("⚠️ MAC missing from MikroTik → using fallback");
-    mac = localStorage.getItem("last_mac") || "";
-  }
-
-  if(ipBroken){
-    // console.log("⚠️ IP missing from MikroTik → using fallback");
-    ip = localStorage.getItem("last_ip") || "";
-  }
-
-  // ===============================
-  // SAVE VALID VALUES
-  // ===============================
-  if(mac && !mac.includes("Mozilla")){
-    localStorage.setItem("last_mac", mac);
-  }
-
-  if(ip){
-    localStorage.setItem("last_ip", ip);
-  }
-
-  // ===============================
-  // DEVICE IDENTITY (FROM netbillMain.js)
-  // ===============================
-  const FP_KEY = 'netbill_device_fp';
-  const UID_KEY = 'netbill_device_uid';
-
-  let device_fp  = localStorage.getItem(FP_KEY);
-  let device_uid = localStorage.getItem(UID_KEY);
-
-  // ===============================
-  // ENSURE IDENTITY EXISTS
-  // ===============================
-  if(!device_fp || !device_uid){
-    // console.log("⚠️ Device identity missing → generating...");
-
-    // Fallback generator (same logic as netbillMain.js)
-    function simpleHash(str){
-      let h = 0;
-      for(let i = 0; i < str.length; i++){
-        h = ((h << 5) - h) + str.charCodeAt(i);
-        h |= 0;
-      }
-      return 'NBID-' + Math.abs(h);
-    }
-
-    function buildFingerprint(){
-      return [
-        navigator.userAgent,
-        navigator.platform,
-        navigator.language,
-        screen.width + 'x' + screen.height,
-        Intl.DateTimeFormat().resolvedOptions().timeZone,
-        navigator.hardwareConcurrency || 'hc',
-        navigator.deviceMemory || 'dm'
-      ].join('|');
-    }
-
-    device_fp  = buildFingerprint();
-    device_uid = simpleHash(device_fp); // ✅ STABLE UID
-
-    localStorage.setItem(FP_KEY, device_fp);
-    localStorage.setItem(UID_KEY, device_uid);
-    localStorage.setItem('netbill_device_ts', Date.now());
-  }
-
-  // ===============================
-  // FINAL OBJECT
-  // ===============================
-  const data = {
-    mac,
-    ip,
-    nasid,
-    login,
-    orig,
-    device_uid,
-    device_fp
-  };
-
-//   console.log("📡 FINAL MICROTIK CONTEXT:", data);
-
-  return data;
+        .replace(/'/g,"&#039;");
 }
 
 
-/* ===============================
-   UNIVERSAL STORAGE (iPhone FIX)
-=============================== */
-function saveVoucher(voucher, onDone){ // Added onDone callback
+/* =========================================
+   DATE
+========================================= */
 
-  if(!voucher) { if(typeof onDone === "function") onDone(); return; }
+function formatDate(value){
 
-  voucher = voucher.trim();
-
-  const ctx = getDeviceContext();
-
-  try{ localStorage.setItem("netbill_voucher_user", voucher); localStorage.setItem("netbill_voucher_ts", Date.now()); }catch(e){}
-
-  try{
-    var mac = "$(mac)";
-    var ip  = "$(ip)";
-    var payload = { voucher: voucher, mac: mac, ip: ip, device_uid: ctx.device_uid };
-
-    console.log("📡 Sending to server:", payload);
-
-    var xhr = new XMLHttpRequest();
-    xhr.open("POST", "https://glad-afx-wifi.onrender.com/save-voucher", true);
-    xhr.setRequestHeader("Content-Type", "application/json");
-
-    // We set a backup safety timeout in case Render is sleeping/slow (1.5 seconds max)
-    var timeoutTriggered = false;
-    var fallbackTimeout = setTimeout(function(){
-      timeoutTriggered = true;
-      console.log("⏳ Render took too long, proceeding to login anyway.");
-      if(typeof onDone === "function") onDone();
-    }, 1500);
-
-    xhr.onreadystatechange = function(){
-      if(xhr.readyState === 4){
-        if(!timeoutTriggered){
-          clearTimeout(fallbackTimeout);
-          if(typeof onDone === "function") onDone(); // 🚀 Proceed to login now!
-        }
-      }
-    };
-
-    xhr.send(JSON.stringify(payload));
-
-  }catch(e){
-    console.log("❌ Server save failed", e);
-    if(typeof onDone === "function") onDone();
-  }
-}
-
-function getSavedVoucher(callback){
-
-    console.log("🔍 Getting voucher...");
-
-    if(typeof callback !== "function"){
-        callback = function(v){
-            console.log("ℹ️ Default callback:", v);
-        };
-    }
-
-    /* ======================================
-       📷 1. QR VOUCHER (HIGHEST PRIORITY)
-    ====================================== */
-
-    try{
-
-        const params = new URLSearchParams(window.location.search);
-
-        let voucher =
-            params.get("voucher") ||
-            params.get("v");
-
-        if(voucher){
-
-            voucher = voucher.trim().replace(/\s+/g,"");
-
-            console.log("📷 QR Voucher:", voucher);
-
-            // Save locally
-            try{
-                localStorage.setItem("netbill_voucher_user", voucher);
-                localStorage.setItem("netbill_voucher_ts", Date.now());
-            }catch(e){}
-
-            // Save to server (replaces previous voucher)
-            saveVoucher(voucher);
-
-            showQRPopup(voucher);
-
-            callback(voucher);
-
-            return; // ⭐ Highest priority
-
-        }
-
-    }catch(e){
-        console.log("❌ QR read failed",e);
-    }
-
-    /* ======================================
-       💾 2. LOCAL STORAGE
-    ====================================== */
-
-    try{
-
-        let voucher = localStorage.getItem("netbill_voucher_user");
-        console.log("💾 Local voucher:", voucher);
-
-        if(voucher){
-
-            voucher = voucher.trim().replace(/\s+/g,"");
-
-            if(voucher){
-
-                console.log("✅ Voucher loaded from localStorage");
-
-                callback(voucher);
-
-                return; // ⭐ Never contact server
-
-            }
-
-        }
-
-    }catch(e){}
-
-    /* ======================================
-       ☁ 3. SERVER RECOVERY
-       (ONLY IF LOCAL STORAGE IS EMPTY)
-    ====================================== */
-
-    try{
-
-        const ctx = getDeviceContext();
-
-        var device_uid = ctx.device_uid;
-        var mac = "$(mac)";
-        var ip  = "$(ip)";
-      
-      var url = "https://glad-afx-wifi.onrender.com/get-voucher?" +
-              "device_uid=" + encodeURIComponent(device_uid || "") +
-              "&mac=" + encodeURIComponent(mac || "") +
-              "&ip=" + encodeURIComponent(ip || "");
-
-        console.log("☁ Local voucher missing. Checking server...");
-
-        var xhr = new XMLHttpRequest();
-
-        xhr.open("GET", url, true);
-
-        xhr.onreadystatechange = function(){
-
-            if(xhr.readyState !== 4) return;
-
-            try{
-
-                var res = JSON.parse(xhr.responseText);
-
-                if(res.success && res.voucher){
-
-                    var voucher = res.voucher.trim().replace(/\s+/g,"");
-
-                    console.log("☁ Voucher restored from server");
-
-                    // Restore into local storage
-                    try{
-
-                        localStorage.setItem(
-                            "netbill_voucher_user",
-                            voucher
-                        );
-
-                        localStorage.setItem(
-                            "netbill_voucher_ts",
-                            res.created_at || Date.now()
-                        );
-
-                    }catch(e){}
-
-                    callback(voucher);
-
-                }else{
-
-                    console.log("ℹ️ No voucher found on server");
-
-                    callback(null);
-
-                }
-
-            }catch(e){
-
-                console.log("❌ Server response parse failed",e);
-
-                callback(null);
-
-            }
-
-        };
-
-        xhr.send();
-
-    }catch(e){
-
-        console.log("❌ Server request failed",e);
-
-        callback(null);
-
-    }
-
-}
-
-function savePhoneNumber(phone){
-
-    if(!phone) return;
-
-    phone = phone.trim();
-
-    if(!phone) return;
-
-    var numbers = [];
-
-    try{
-
-        numbers = JSON.parse(
-            localStorage.getItem("saved_phones") || "[]"
-        );
-
-    }catch(e){
-
-        numbers = [];
-
-    }
-
-    // Remove duplicate
-    numbers = numbers.filter(function(n){
-        return n !== phone;
-    });
-
-    // Add newest to top
-    numbers.unshift(phone);
-
-    // Keep only last 3
-    if(numbers.length > 3){
-        numbers = numbers.slice(0,3);
+    if(!value){
+        return "—";
     }
 
     try{
 
-        localStorage.setItem(
-            "saved_phones",
-            JSON.stringify(numbers)
-        );
-
-        localStorage.setItem(
-            "last_used_phone",
-            phone
-        );
-
-        localStorage.setItem(
-            "phone_saved_at",
-            Date.now()
-        );
-
-    }catch(e){}
-
-    /* ===============================
-       ☁ SAVE TO SERVER
-    =============================== */
-
-    try{
-
-        var ctx = getDeviceContext();
-
-        var payload = {
-            phones: numbers,
-            last_used_phone: phone,
-            savedAt: Date.now(),
-            device_uid: ctx.device_uid,
-            mac: "$(mac)",
-            ip: "$(ip)"
-        };
-
-        var xhr = new XMLHttpRequest();
-
-        xhr.open(
-            "POST",
-            "https://glad-afx-wifi.onrender.com/save-phone",
-            true
-        );
-
-        xhr.setRequestHeader(
-            "Content-Type",
-            "application/json"
-        );
-
-        xhr.send(JSON.stringify(payload));
-
-    }catch(e){
-
-        console.log("❌ Phone save failed",e);
-
-    }
-
-}
-
-
-function loadSavedNumbers(selectedNumber){
-
-  var container = document.getElementById("savedNumbers");
-  var hint = document.getElementById("phoneHint");
-  var input = document.getElementById("phoneInput");
-
-  if(!container || !input) return;
-
-  container.innerHTML = "";
-
-  let numbers = [];
-
-  try{
-    numbers = JSON.parse(localStorage.getItem("saved_phones") || "[]");
-  }catch(e){
-    numbers = [];
-  }
-
-  // 🔥 CLEAN INVALID VALUES
-  numbers = numbers.filter(n => n && n !== "undefined" && n !== "null");
-
-  /* ===============================
-     🚨 NO SAVED NUMBERS
-  =============================== */
-if(numbers.length === 0){
-
-    console.log("📭 No saved phones locally. Checking server...");
-
-    try{
-
-        var ctx = getDeviceContext();
-
-        var url =
-            "https://glad-afx-wifi.onrender.com/get-phone?" +
-            "device_uid=" + encodeURIComponent(ctx.device_uid || "") +
-            "&mac=" + encodeURIComponent("$(mac)") +
-            "&ip=" + encodeURIComponent("$(ip)");
-
-        var xhr = new XMLHttpRequest();
-
-        xhr.open("GET",url,true);
-
-        xhr.onreadystatechange = function(){
-
-            if(xhr.readyState !== 4) return;
-
-            try{
-
-                var res = JSON.parse(xhr.responseText);
-
-                if(
-                    res.success &&
-                    res.phones &&
-                    res.phones.length
-                ){
-
-                    console.log("☁ Restored phone numbers from server");
-
-                    // Restore locally
-                    try{
-
-                        localStorage.setItem(
-                            "saved_phones",
-                            JSON.stringify(res.phones)
-                        );
-
-                        localStorage.setItem(
-                            "last_used_phone",
-                            res.last_used_phone || res.phones[0]
-                        );
-
-                    }catch(e){}
-
-                    // Reload UI using restored data
-                    loadSavedNumbers(
-                        res.last_used_phone
-                    );
-
-                    return;
-
-                }
-
-            }catch(e){}
-
-            // Nothing found
-            input.value = "";
-
-            if(hint) hint.style.display = "block";
-
-            setTimeout(function(){
-
-                try{
-
-                    input.focus();
-                    input.click();
-
-                }catch(e){}
-
-            },300);
-
-        };
-
-        xhr.send();
-
-    }catch(e){
-
-        input.value = "";
-
-        if(hint) hint.style.display = "block";
-
-        setTimeout(function(){
-
-            try{
-
-                input.focus();
-                input.click();
-
-            }catch(e){}
-
-        },300);
-
-    }
-
-    return;
-
-}
-
-  /* ===============================
-     ✅ HAS SAVED NUMBERS
-  =============================== */
-
-  // ❌ HIDE HINT
-  if(hint) hint.style.display = "none";
-
-  // 🔥 GET LAST USED NUMBER
-  let lastUsed = null;
-  try{
-    lastUsed = localStorage.getItem("last_used_phone");
-  }catch(e){}
-
-  // 🔥 DETERMINE ACTIVE NUMBER (SMART LOGIC)
-  let activeNumber = selectedNumber;
-
-  if(!activeNumber || activeNumber === "undefined"){
-    activeNumber = input.value;
-  }
-
-  if(!activeNumber || activeNumber === "undefined"){
-    activeNumber = lastUsed;
-  }
-
-  if(!activeNumber || !numbers.includes(activeNumber)){
-    activeNumber = numbers[0];
-  }
-
-  // ✅ SET INPUT VALUE
-  input.value = activeNumber;
-
-  /* ===============================
-     DISPLAY NUMBERS
-  =============================== */
-
-  let displayNumbers = numbers.length === 3 ? numbers.slice(0,2) : numbers;
-
-  displayNumbers.forEach(function(num){
-
-    var span = document.createElement("span");
-    span.innerText = num;
-
-    // ✅ highlight active
-    if(num === activeNumber){
-      span.classList.add("active-number");
-    }
-
-    span.onclick = function(){
-
-      input.value = num;
-
-      // remove old highlight
-      document.querySelectorAll("#savedNumbers span")
-        .forEach(s => s.classList.remove("active-number"));
-
-      // set new highlight
-      span.classList.add("active-number");
-
-      // 🔥 update last used instantly
-      try{
-        localStorage.setItem("last_used_phone", num);
-      }catch(e){}
-    };
-
-    container.appendChild(span);
-  });
-
-}
-
-function getLastUsedPhone(callback){
-
-    if(typeof callback !== "function"){
-        callback = function(){};
-    }
-
-    /* ===============================
-       💾 LOCAL STORAGE FIRST
-    =============================== */
-
-    try{
-
-        var phone = localStorage.getItem("last_used_phone");
+        var date;
+
+        /*
+         * Your Node server uses Date.now()
+         * which produces milliseconds.
+         */
 
         if(
-            phone &&
-            phone !== "undefined" &&
-            phone !== "null"
+            typeof value === "object" &&
+            value.seconds
         ){
 
-            console.log("📱 Last phone from localStorage");
-
-            callback(phone);
-
-            return;
-
-        }
-
-    }catch(e){}
-
-    /* ===============================
-       ☁ SERVER RECOVERY
-    =============================== */
-
-    try{
-
-        var ctx = getDeviceContext();
-
-        var url =
-            "https://glad-afx-wifi.onrender.com/get-phone?" +
-            "device_uid=" + encodeURIComponent(ctx.device_uid || "") +
-            "&mac=" + encodeURIComponent("$(mac)") +
-            "&ip=" + encodeURIComponent("$(ip)");
-
-        var xhr = new XMLHttpRequest();
-
-        xhr.open("GET", url, true);
-
-        xhr.onreadystatechange = function(){
-
-            if(xhr.readyState !== 4) return;
-
-            try{
-
-                var res = JSON.parse(xhr.responseText);
-
-                if(res.success && res.last_used_phone){
-
-                    var phone = res.last_used_phone;
-
-                    // Restore locally
-                    try{
-
-                        localStorage.setItem(
-                            "last_used_phone",
-                            phone
-                        );
-
-                        if(res.phones){
-
-                            localStorage.setItem(
-                                "saved_phones",
-                                JSON.stringify(res.phones)
-                            );
-
-                        }
-
-                    }catch(e){}
-
-                    console.log("☁ Last phone restored from server");
-
-                    callback(phone);
-
-                    return;
-
-                }
-
-            }catch(e){}
-
-            callback(null);
-
-        };
-
-        xhr.send();
-
-    }catch(e){
-
-        callback(null);
-
-    }
-
-}
-
-function saveExpiredVoucher(voucher, errorMsg){
-
-    if(!voucher) return;
-
-    const expiredData = {
-        code: voucher.trim(),
-        error: errorMsg || "Voucher expired",
-        enteredAt: parseInt(localStorage.getItem("netbill_voucher_ts")) || Date.now(),
-        expiredAt: Date.now()
-    };
-
-    // Save only ONE locally
-    try{
-        localStorage.setItem(
-            "expired_voucher",
-            JSON.stringify(expiredData)
-        );
-    }catch(e){}
-
-    // Save to server
-    try{
-
-        const ctx = getDeviceContext();
-
-        const payload = {
-            voucher: expiredData.code,
-            error: expiredData.error,
-            enteredAt: expiredData.enteredAt,
-            expiredAt: expiredData.expiredAt,
-            mac: "$(mac)",
-            ip: "$(ip)",
-            device_uid: ctx.device_uid
-        };
-
-        const xhr = new XMLHttpRequest();
-
-        xhr.open(
-            "POST",
-            "https://glad-afx-wifi.onrender.com/save-expired-voucher",
-            true
-        );
-
-        xhr.setRequestHeader("Content-Type","application/json");
-
-        xhr.send(JSON.stringify(payload));
-
-    }catch(e){}
-
-}
-
-let tapCount = 0;
-let tapTimer = null;
-
-document.addEventListener("click", function(){
-
-  tapCount++;
-
-  if(tapCount === 1){
-    tapTimer = setTimeout(() => {
-      tapCount = 0;
-    }, 1500); // reset if too slow
-  }
-
-  if(tapCount >= 5){
-    tapCount = 0;
-    clearTimeout(tapTimer);
-
-    showExpiredVouchersUI(); // 🔥 trigger UI
-  }
-
-});
-
-function formatTime(ts){
-  let d = new Date(ts);
-  return d.toLocaleString();
-}
-
-function showExpiredVouchersUI(){
-
-    const box = document.getElementById("expiredBox");
-    const list = document.getElementById("expiredList");
-
-    if(!box || !list) return;
-
-    function render(expired){
-
-        if(!expired){
-
-            list.innerHTML = "<p>No expired voucher</p>";
+            date =
+                new Date(
+                    value.seconds * 1000
+                );
 
         }else{
 
-            list.innerHTML = `
-                <div class="expired-item">
-                    <div class="expired-code">${expired.code || expired.voucher}</div>
-                    <div class="expired-time">
-                        Entered: ${formatTime(expired.enteredAt)}
-                    </div>
-                    <div class="expired-time">
-                        Expired: ${formatTime(expired.expiredAt)}
-                    </div>
-                    <div class="expired-time">
-                        Reason: ${expired.error}
-                    </div>
-                </div>
-            `;
+            date =
+                new Date(
+                    Number(value)
+                );
 
         }
 
-        box.classList.add("active");
+        if(isNaN(date.getTime())){
+            return "Invalid date";
+        }
+
+        return date.toLocaleString();
+
+    }catch(e){
+
+        return "—";
 
     }
 
-    // ===============================
-    // 1. LOCAL STORAGE FIRST
-    // ===============================
+}
 
-    try{
 
-        const expired = JSON.parse(
-            localStorage.getItem("expired_voucher")
+/* =========================================
+   INFO FIELD
+========================================= */
+
+function info(label,value){
+
+    return (
+
+        '<div class="info">' +
+
+            '<span class="label">' +
+
+                escapeHtml(label) +
+
+            '</span>' +
+
+            '<span class="value">' +
+
+                escapeHtml(
+                    value === null ||
+                    value === undefined ||
+                    value === ""
+                        ? "—"
+                        : value
+                ) +
+
+            '</span>' +
+
+        '</div>'
+
+    );
+
+}
+
+
+/* =========================================
+   ATTEMPT HISTORY
+========================================= */
+
+function renderAttempts(attempts){
+
+    if(
+        !Array.isArray(attempts) ||
+        attempts.length === 0
+    ){
+
+        return (
+            '<div class="attempt">' +
+                '<div class="attempt-error">' +
+                    'No attempt history available.' +
+                '</div>' +
+            '</div>'
         );
 
-        if(expired){
+    }
 
-            render(expired);
-            return;
 
-        }
+    var html = "";
 
-    }catch(e){}
+    /*
+     * Newest attempt first
+     */
 
-    // ===============================
-    // 2. SERVER FALLBACK
-    // ===============================
+    for(
+        var i = attempts.length - 1;
+        i >= 0;
+        i--
+    ){
 
-    try{
+        var attempt =
+            attempts[i] || {};
 
-        const ctx = getDeviceContext();
+        html +=
 
-        const url =
-            "https://glad-afx-wifi.onrender.com/get-expired-voucher?" +
-            "device_uid=" + encodeURIComponent(ctx.device_uid || "") +
-            "&mac=" + encodeURIComponent("$(mac)") +
-            "&ip=" + encodeURIComponent("$(ip)");
+            '<div class="attempt">' +
 
-        const xhr = new XMLHttpRequest();
+                '<div class="attempt-time">' +
 
-        xhr.open("GET", url, true);
+                    '#' +
+                    (i + 1) +
+                    ' • ' +
+                    formatDate(
+                        attempt.attempted_at
+                    ) +
 
-        xhr.onreadystatechange = function(){
+                '</div>' +
 
-            if(xhr.readyState !== 4) return;
+                '<div class="attempt-voucher">' +
 
-            try{
+                    '<strong>Voucher:</strong> ' +
 
-                const res = JSON.parse(xhr.responseText);
+                    escapeHtml(
+                        attempt.voucher || "—"
+                    ) +
 
-                if(res.success && res.expired){
+                '</div>' +
 
-                    // Save back to local storage
-                    localStorage.setItem(
-                        "expired_voucher",
-                        JSON.stringify(res.expired)
-                    );
+                '<div class="attempt-error">' +
 
-                    render(res.expired);
+                    escapeHtml(
+                        attempt.error ||
+                        "Simultaneous use limit reached"
+                    ) +
 
-                }else{
+                '</div>' +
 
-                    render(null);
+            '</div>';
 
-                }
+    }
 
-            }catch(e){
+    return html;
 
-                render(null);
+}
+
+
+/* =========================================
+   REPORT CARD
+========================================= */
+
+function renderReport(id,data){
+
+    var resolved =
+        data.resolved === true;
+
+    var attempts =
+        Array.isArray(data.attempts)
+            ? data.attempts
+            : [];
+
+
+    return (
+
+        '<div class="report">' +
+
+
+            '<div class="report-header">' +
+
+                '<div class="voucher">' +
+
+                    escapeHtml(
+                        data.voucher ||
+                        "Unknown voucher"
+                    ) +
+
+                '</div>' +
+
+                '<div class="badge ' +
+
+                    (
+                        resolved
+                            ? "resolved"
+                            : ""
+                    ) +
+
+                '">' +
+
+                    (
+                        resolved
+                            ? "RESOLVED"
+                            : "ACTIVE"
+                    ) +
+
+                '</div>' +
+
+            '</div>' +
+
+
+            '<div class="error-box">' +
+
+                '<div class="error-title">' +
+
+                    'Latest Error' +
+
+                '</div>' +
+
+                '<div class="error-text">' +
+
+                    escapeHtml(
+                        data.error ||
+                        "Simultaneous use limit reached"
+                    ) +
+
+                '</div>' +
+
+            '</div>' +
+
+
+            '<div class="info-grid">' +
+
+                info(
+                    "Phone",
+                    data.phone
+                ) +
+
+                info(
+                    "Attempts",
+                    data.attempt_count || 0
+                ) +
+
+                info(
+                    "Device UID",
+                    data.device_uid
+                ) +
+
+                info(
+                    "Device FP",
+                    data.device_fp
+                ) +
+
+                info(
+                    "MAC",
+                    data.mac
+                ) +
+
+                info(
+                    "IP",
+                    data.ip
+                ) +
+
+                info(
+                    "NAS ID",
+                    data.nasid
+                ) +
+
+                info(
+                    "First Attempt",
+                    formatDate(
+                        data.first_attempt_at
+                    )
+                ) +
+
+                info(
+                    "Last Attempt",
+                    formatDate(
+                        data.last_attempt_at
+                    )
+                ) +
+
+                info(
+                    "Created",
+                    formatDate(
+                        data.created_at
+                    )
+                ) +
+
+                info(
+                    "Updated",
+                    formatDate(
+                        data.updated_at
+                    )
+                ) +
+
+                info(
+                    "Report ID",
+                    id
+                ) +
+
+            '</div>' +
+
+
+            '<div class="history">' +
+
+                '<div class="history-title">' +
+
+                    '<span>Attempt History</span>' +
+
+                    '<span class="count">' +
+
+                        attempts.length +
+
+                    '</span>' +
+
+                '</div>' +
+
+                renderAttempts(
+                    attempts
+                ) +
+
+            '</div>' +
+
+
+        '</div>'
+
+    );
+
+}
+
+
+/* =========================================
+   LOAD REPORTS
+========================================= */
+
+function loadReports(){
+
+    console.log(
+        "🔍 Reading SimultaneousUseReports..."
+    );
+
+
+    db.collection(
+        "SimultaneousUseReports"
+    )
+
+    /*
+     * IMPORTANT:
+     *
+     * We deliberately do NOT use:
+     *
+     * .orderBy("last_attempt_at")
+     *
+     * This avoids Firestore index problems.
+     */
+
+    .onSnapshot(
+
+        function(snapshot){
+
+            console.log(
+                "📥 Reports received:",
+                snapshot.size
+            );
+
+
+            connectionStatus.textContent =
+                "● Connected • " +
+                snapshot.size +
+                " report" +
+                (
+                    snapshot.size === 1
+                        ? ""
+                        : "s"
+                );
+
+            connectionStatus.className =
+                "status ok";
+
+
+            if(snapshot.empty){
+
+                reportsBox.innerHTML =
+
+                    '<div class="empty">' +
+
+                        '<strong>No reports yet</strong>' +
+
+                        'No simultaneous-use reports ' +
+                        'have been created.' +
+
+                    '</div>';
+
+                return;
 
             }
 
-        };
 
-        xhr.send();
+            var reports = [];
 
-    }catch(e){
 
-        render(null);
+            snapshot.forEach(
+                function(doc){
 
-    }
+                    reports.push({
 
-}
+                        id:doc.id,
 
-function hideExpiredVouchers(){
-  let box = document.getElementById("expiredBox");
-  if(box) box.classList.remove("active");
-}
+                        data:doc.data() || {}
 
+                    });
 
-function clearVoucher(){
-
-  try{
-    localStorage.removeItem("netbill_voucher_user");
-    localStorage.removeItem("netbill_voucher_pass");
-    localStorage.removeItem("netbill_voucher_ts");
-  }catch(e){}
-
-  try{
-
-    var ctx=getDeviceContext();
-
-    var payload={
-
-        mac:"$(mac)",
-
-        ip:"$(ip)",
-
-        device_uid:ctx.device_uid
-
-    };
-
-    var xhr=new XMLHttpRequest();
-
-        xhr.open(
-            "POST",
-            "https://glad-afx-wifi.onrender.com/clear-voucher",
-            true
-        );
-
-        xhr.setRequestHeader(
-            "Content-Type",
-            "application/json"
-        );
-
-        xhr.send(JSON.stringify(payload));
-
-    }catch(e){}
-
-
-  try{
-    window.name = "";
-  }catch(e){}
-}
-
-/* ===============================
-   SIMPLE REQUEST (OLD DEVICES SAFE)
-=============================== */
-function httpGet(url, callback){
-  var xhr = new XMLHttpRequest();
-  xhr.open("GET", url, true);
-  xhr.onreadystatechange = function(){
-    if(xhr.readyState === 4){
-      if(xhr.status === 200){
-        try{
-          callback(JSON.parse(xhr.responseText));
-        }catch(e){
-          callback(null);
-        }
-      }else{
-        callback(null);
-      }
-    }
-  };
-  xhr.send();
-}
-
-function updatePhysicalVoucher(){
-
-    var count = 0;
-
-
-    try{
-
-
-        count = parseInt(
-            localStorage.getItem(
-                "physical_voucher_count"
-            ) || "0",
-            10
-        );
-
-
-        if(isNaN(count)){
-            count = 0;
-        }
-
-
-        count++;
-
-
-        localStorage.setItem(
-            "physical_voucher_count",
-            count
-        );
-
-
-        // 🔥 mark as waiting for login success
-
-        sessionStorage.setItem(
-            "pending_physical_reward",
-            "1"
-        );
-
-
-    }catch(e){
-
-        count = 1;
-
-    }
-
-
-
-    console.log(
-        "🎫 Physical Voucher Pending:",
-        count
-    );
-
-
-
-    var el =
-    document.getElementById(
-        "physicalVoucherCount"
-    );
-
-
-    if(el){
-
-        el.textContent = count;
-
-    }
-
-
-
-    syncPhysicalVoucherCount(count);
-
-}
-
-function removePhysicalVoucher(){
-
-    try{
-
-        var count = parseInt(
-            localStorage.getItem("physical_voucher_count") || "0",
-            10
-        );
-
-
-        if(isNaN(count)){
-            count = 0;
-        }
-
-
-        if(count > 0){
-            count--;
-        }
-
-
-        localStorage.setItem(
-            "physical_voucher_count",
-            count
-        );
-
-
-        var el =
-        document.getElementById(
-            "physicalVoucherCount"
-        );
-
-
-        if(el){
-            el.textContent = count;
-        }
-
-
-        console.log(
-            "🎫 Physical voucher removed:",
-            count
-        );
-
-
-        // update server too
-        syncPhysicalVoucherCount(count);
-
-
-    }catch(e){
-
-        console.log(
-            "❌ Remove physical voucher failed",
-            e
-        );
-
-    }
-
-}
-
-function syncPhysicalVoucherCount(count){
-
-    try{
-
-        var ctx = getDeviceContext();
-
-        var mac = "$(mac)";
-        var ip  = "$(ip)";
-
-
-        var payload = {
-
-            physical_voucher_count: count,
-
-            mac: mac,
-
-            ip: ip,
-
-            device_uid: ctx.device_uid
-
-        };
-
-
-        var xhr = new XMLHttpRequest();
-
-
-        xhr.open(
-            "POST",
-            "https://glad-afx-wifi.onrender.com/save-physical-voucher-count",
-            true
-        );
-
-
-        xhr.setRequestHeader(
-            "Content-Type",
-            "application/json"
-        );
-
-
-        xhr.send(
-            JSON.stringify(payload)
-        );
-
-
-    }catch(e){
-
-        console.log(
-            "❌ Physical count sync failed",
-            e
-        );
-
-    }
-
-}
-
-/* ===============================
-   IMPROVED HTTP POST
-   - Handles timeout
-   - Handles network errors
-   - Handles invalid JSON
-   - Returns full server response
-=============================== */
-function httpPost(url, data, callback){
-
-  var xhr = new XMLHttpRequest();
-
-  xhr.open("POST", url, true);
-
-  xhr.setRequestHeader(
-    "Content-Type",
-    "application/json"
-  );
-
-  // 🔥 timeout after 30 seconds
-  xhr.timeout = 30000;
-
-  xhr.onreadystatechange = function(){
-
-    if(xhr.readyState !== 4) return;
-
-    var response = null;
-
-    // try parse JSON
-    try{
-      response = JSON.parse(xhr.responseText);
-    }catch(e){
-
-      callback({
-        success:false,
-        status:"parse_error",
-        message:"Invalid server response",
-        raw:xhr.responseText,
-        http_status:xhr.status
-      });
-
-      return;
-    }
-
-    // attach HTTP status too
-    response.http_status = xhr.status;
-
-    callback(response);
-  };
-
-  /* ===============================
-     NETWORK ERROR
-  =============================== */
-  xhr.onerror = function(){
-
-    callback({
-      success:false,
-      status:"network_error",
-      message:"Network connection failed"
-    });
-  };
-
-  /* ===============================
-     REQUEST TIMEOUT
-  =============================== */
-  xhr.ontimeout = function(){
-
-    callback({
-      success:false,
-      status:"timeout",
-      message:"Request timeout. Server took too long."
-    });
-  };
-
-  /* ===============================
-     SEND
-  =============================== */
-  try{
-    xhr.send(JSON.stringify(data));
-  }catch(e){
-
-    callback({
-      success:false,
-      status:"send_error",
-      message:e.message || "Failed to send request"
-    });
-  }
-}
-
-/* ===============================
-   LOAD PLANS (SAFE)
-=============================== */
-function loadPlans(){
-
-  httpGet("https://voucher.netbill.ngtechug.com:8443/api/config.php?nasid=" + NAS_ID, function(data){
-
-    var container = document.getElementById("plansContainer");
-
-    if(!data || !data.success){
-      container.innerHTML = "<div class='loader'>Failed to load plans <br><button onclick='loadPlans()'>Retry</button></div>";
-      return;
-    }
-
-    paymentEndpoint = data.endpoints.payment_request;
-    statusEndpoint = data.endpoints.payment_status;
-
-    var plans = data.profiles || [];
-
-    if(plans.length === 0){
-      container.innerHTML = "<div class='loader'>No plans available</div>";
-      return;
-    }
-
-    container.innerHTML = "";
-
-    for(var i=0; i<plans.length; i++){
-
-      (function(plan){
-
-        var div = document.createElement("div");
-        div.className = "plan";
-
-        div.innerHTML =
-          '<div class="plan-info">' +
-            '<div class="plan-price">UGX '+ parseInt(plan.price) +'</div>' +
-            '<div class="plan-name">'+ plan.name +'</div>' +
-            '<div class="plan-sub">'+ plan.duration_label +'</div>' +
-          '</div>' +
-          '<button>SELECT</button>';
-
-        div.getElementsByTagName("button")[0].onclick = function(){
-          selectPlan(plan);
-        };
-
-        container.appendChild(div);
-
-      })(plans[i]);
-    }
-
-  });
-}
-
-/* ===============================
-   SELECT PLAN
-=============================== */
-function selectPlan(plan){
-  selectedPlan = plan;
-
-   document.getElementById("modalPlanHeader").innerHTML =
-    "GLAD FX Wi-Fi <span>" + plan.duration_label + "</span>";
-  // document.getElementById("modalPlanName").innerText = plan.name;
-
-  document.getElementById("modalPrice").innerText =
-    "UGX " + parseInt(plan.price);
-
-  document.getElementById("paymentModal").style.display = "flex";
-
-  loadSavedNumbers(); 
-}
-
-/* ===============================
-   CLOSE MODAL
-=============================== */
-function closeModal(){
-  document.getElementById("paymentModal").style.display = "none";
-}
-
-/* ===============================
-   START PAYMENT (SAFE)
-=============================== */
-function startPayment(){
-
-  var phoneInput = document.getElementById("phoneInput");
-  var phone = phoneInput.value.trim();
-  var statusBox = document.getElementById("paymentStatus");
-
-  /* ===============================
-     VALIDATION
-  =============================== */
-  if(!/^07\d{8}$/.test(phone)){
-
-    statusBox.innerHTML =
-      "❌ Invalid phone number<br>" +
-      "<small>Use 07XXXXXXXX</small>";
-
-    phoneInput.style.borderColor = "#ff5c5c";
-
-    setTimeout(function(){
-      phoneInput.style.borderColor = "#4ade80";
-    },1500);
-
-    return;
-  }
-
-  /* ===============================
-     SAVE NUMBER
-  =============================== */
-  savePhoneNumber(phone);
-
-  /* ===============================
-     LOADING
-  =============================== */
-  statusBox.innerHTML =
-    "⏳ Requesting payment...<br>" +
-    "<small>Please wait</small>";
-
-  /* ===============================
-     PAYLOAD
-  =============================== */
-  var payload = {
-    phone: phone,
-    amount: parseInt(selectedPlan.price),
-    profile_id: selectedPlan.id,
-    plan_name: selectedPlan.name,
-
-    mac: "$(mac)",
-    ip: "$(ip)",
-    nasid: "$(identity)",
-
-    link_login_only: "$(link-login-only)",
-    link_orig: "$(link-orig)",
-
-    device_uid:
-      localStorage.getItem("device_uid") || "",
-
-    device_fp:
-      localStorage.getItem("device_fp") || ""
-  };
-
-  console.log("📤 PAYMENT PAYLOAD:", payload);
-
-  /* ===============================
-     REQUEST
-  =============================== */
-  httpPost(paymentEndpoint, payload, function(data){
-
-    console.log("📥 PAYMENT RESPONSE:", data);
-
-    /* ===============================
-       NO RESPONSE
-    =============================== */
-    if(!data){
-
-      statusBox.innerHTML =
-        "❌ No response from server";
-
-      return;
-    }
-
-    /* ===============================
-       DISPLAY SERVER RESPONSE
-    =============================== */
-
-    var lines = [];
-
-    // MAIN MESSAGE
-    if(data.message){
-      lines.push("📩 " + data.message);
-    }
-
-    // STATUS
-    if(data.status){
-      lines.push("📡 Status: " + data.status);
-    }
-
-    // GATEWAY
-    if(data.gateway){
-      lines.push("💳 Gateway: " + data.gateway);
-    }
-
-    // TRANSACTION ID
-    if(data.transaction_id){
-      lines.push(
-        "🧾 Ref: " +
-        data.transaction_id
-      );
-    }
-
-    // INTERNAL RESPONSE MESSAGE
-    if(
-      data.response &&
-      data.response.response &&
-      data.response.response.message
-    ){
-      lines.push(
-        "📲 " +
-        data.response.response.message
-      );
-    }
-
-    // FAIL REASON
-    if(data.fail_reason){
-      lines.push(
-        "❌ " + data.fail_reason
-      );
-    }
-
-    // RAW STATUS DISPLAY
-    statusBox.innerHTML =
-      lines.join("<br>");
-
-    /* ===============================
-       IF FAILED IMMEDIATELY
-    =============================== */
-    if(
-      data.status === "failed" ||
-      data.success === false
-    ){
-      return;
-    }
-
-    /* ===============================
-       START POLLING
-    =============================== */
-    if(data.transaction_id){
-
-      checkPaymentStatus(
-        data.transaction_id
-      );
-    }
-  });
-}
-/* ===============================
-   CHECK STATUS (SAFE LOOP)
-=============================== */
-function checkPaymentStatus(transactionId){
-
-  var statusBox =
-    document.getElementById("paymentStatus");
-
-  var tries = 0;
-
-  var interval = setInterval(function(){
-
-    tries++;
-
-    httpGet(
-      statusEndpoint +
-      "?transaction_id=" +
-      transactionId,
-
-      function(data){
-
-        console.log(
-          "📡 STATUS RESPONSE:",
-          data
-        );
-
-        /* ===============================
-           NO RESPONSE
-        =============================== */
-        if(!data){
-
-          statusBox.innerHTML =
-            "⚠️ No server response";
-
-          return;
-        }
-
-        /* ===============================
-           BUILD LIVE STATUS
-        =============================== */
-        var lines = [];
-
-        // STATUS
-        if(data.status){
-          lines.push(
-            "📡 Status: " +
-            data.status
-          );
-        }
-
-        // MESSAGE
-        if(data.message){
-          lines.push(
-            "📩 " + data.message
-          );
-        }
-
-        // FAIL REASON
-        if(data.fail_reason){
-          lines.push(
-            "❌ " +
-            data.fail_reason
-          );
-        }
-
-        // PHONE
-        if(data.phone){
-          lines.push(
-            "📱 " + data.phone
-          );
-        }
-
-        // USED
-        if(typeof data.used !== "undefined"){
-          lines.push(
-            "🎟️ Used: " +
-            data.used
-          );
-        }
-
-        // VOUCHER
-        if(data.voucher_code){
-          lines.push(
-            "🎫 Voucher: " +
-            data.voucher_code
-          );
-        }
-
-        // DISPLAY EVERYTHING
-        statusBox.innerHTML =
-          lines.join("<br>");
-
-        /* ===============================
-           SUCCESS
-        =============================== */
-        if(data.status === "success"){
-
-          clearInterval(interval);
-
-          var voucher =
-            data.voucher_code;
-
-          try{
-
-            saveVoucher(voucher);
-              updatePurchaseCount();
-            localStorage.setItem(
-               "netbill_voucher_user",
-              voucher
+                }
             );
 
-            localStorage.setItem(
-              "netbill_voucher_ts",
-              new Date().getTime()
+
+            /*
+             * Sort on the browser.
+             * Newest report first.
+             */
+
+            reports.sort(
+                function(a,b){
+
+                    var timeA =
+                        Number(
+                            a.data.last_attempt_at || 0
+                        );
+
+                    var timeB =
+                        Number(
+                            b.data.last_attempt_at || 0
+                        );
+
+                    return timeB - timeA;
+
+                }
             );
 
-          }catch(e){}
 
-          // fill voucher input
-          var input =
-            document.getElementById(
-              "voucherInput"
+            var html = "";
+
+
+            for(
+                var i = 0;
+                i < reports.length;
+                i++
+            ){
+
+                html +=
+                    renderReport(
+                        reports[i].id,
+                        reports[i].data
+                    );
+
+            }
+
+
+            reportsBox.innerHTML =
+                html;
+
+        },
+
+
+        function(error){
+
+            console.error(
+                "❌ FIRESTORE ERROR:",
+                error
             );
 
-          if(input){
-            input.value = voucher;
-          }
 
-          // final success message
-          statusBox.innerHTML =
-            "✅ Payment successful<br>" +
-            "🎫 Voucher: " +
-            voucher +
-            "<br><small>Connecting...</small>";
+            connectionStatus.textContent =
+                "Firestore error: " +
+                (
+                    error.message ||
+                    "Unable to read reports"
+                );
 
-          setTimeout(function(){
-            autoLogin(voucher);
-          },1000);
+            connectionStatus.className =
+                "status error";
 
-          return;
+
+            reportsBox.innerHTML =
+
+                '<div class="empty">' +
+
+                    '<strong>Unable to load reports</strong>' +
+
+                    '<p>' +
+
+                        escapeHtml(
+                            error.message ||
+                            "Firestore request failed."
+                        ) +
+
+                    '</p>' +
+
+                    '<small>' +
+
+                        'Check your Firestore security rules.' +
+
+                    '</small>' +
+
+                '</div>';
+
         }
-
-        /* ===============================
-           FAILED
-        =============================== */
-        if(
-          data.status === "failed" ||
-          data.status === "cancelled" ||
-          data.status === "rejected"
-        ){
-
-          clearInterval(interval);
-
-          statusBox.innerHTML =
-            "❌ Transaction Failed<br>" +
-            (
-              data.fail_reason ||
-              data.message ||
-              "Unknown error"
-            );
-
-          return;
-        }
-
-        /* ===============================
-           TIMEOUT
-        =============================== */
-        if(tries > 40){
-
-          clearInterval(interval);
-
-          statusBox.innerHTML =
-            "⌛ Timeout waiting for payment confirmation";
-        }
-      }
 
     );
 
-  },3000);
 }
 
-function updatePurchaseCount(){
-
-    var count = 0;
-
-    /* ===============================
-       LOCAL COUNTER
-    =============================== */
-
-    try{
-
-        count = parseInt(
-            localStorage.getItem("purchase_count") || "0",
-            10
-        );
-
-        if(isNaN(count)){
-            count = 0;
-        }
-
-        count++;
-
-        localStorage.setItem(
-            "purchase_count",
-            count
-        );
-
-    }catch(e){
-
-        count = 1;
-
-    }
-
-    console.log("🛒 Purchase Count:", count);
-
-    /* ===============================
-       SAVE TO SERVER
-    =============================== */
-
-    try{
-
-        var ctx = getDeviceContext();
-
-        var mac = "$(mac)";
-        var ip  = "$(ip)";
-
-        var payload = {
-            purchase_count: count,
-            mac: mac,
-            ip: ip,
-            device_uid: ctx.device_uid
-        };
-
-        var xhr = new XMLHttpRequest();
-
-        xhr.open(
-            "POST",
-            "https://glad-afx-wifi.onrender.com/save-purchase-count",
-            true
-        );
-
-        xhr.setRequestHeader(
-            "Content-Type",
-            "application/json"
-        );
-
-        xhr.send(JSON.stringify(payload));
-
-    }catch(e){
-        console.log("❌ Failed to save purchase count", e);
-    }
-
-} 
-
-/* ===============================
-   LOGIN WITH VOUCHER
-=============================== */
-function loginWithVoucher(){
-
-  var input = document.getElementById("voucherInput");
-
-  if(!input){
-    showError("Voucher input not found. Please refresh the page.");
-    return;
-  }
-
-  var voucher = input.value || "";
-
-  voucher = voucher.replace(/\s+/g, "").trim();
-
-  if(!voucher){
-    input.focus();
-
-    try{
-      input.click();
-    }catch(e){}
-
-    input.style.borderColor = "#ff5c5c";
-
-    setTimeout(function(){
-      input.style.borderColor = "#4ade80";
-    }, 1500);
-
-    return;
-  }
-
-  HAS_ERROR = false;
-
-  // Save locally immediately
-  try{
-    localStorage.setItem("netbill_voucher_user", voucher);
-    localStorage.setItem("netbill_voucher_ts", Date.now());
-  }catch(e){
-    console.log("Local storage unavailable:", e);
-  }
-
-  setLoginAttempted();
-
-  showLoader(
-    "Connecting…",
-    "Please wait while we connect you back to the internet"
-  );
-
-  setTimeout(function(){
-
-    try{
-      autoLogin(voucher);
-    }catch(e){
-      console.log("❌ autoLogin failed:", e);
-
-      hideLoader();
-
-      showError(
-        "Unable to connect automatically. Please try again."
-      );
-    }
-
-  }, 1000);
-
-  try{
-    saveVoucher(voucher);
-  }catch(e){
-    console.log("❌ Background voucher save failed:", e);
-  }
-
-   try{
-
-    updatePhysicalVoucher();
-
-  }catch(e){
-
-    console.log(
-      "❌ Physical voucher update failed:",
-      e
-    );
-
-  }
-  setTimeout(function(){
-
-    if(typeof HAS_ERROR !== "undefined" && HAS_ERROR){
-      hideLoader();
-    }
-
-  }, 15000);
-}
-/* ===============================
-   AUTO LOGIN
-=============================== */
-function autoLogin(voucher){
-
-  var form = document.createElement("form");
-  form.method = "POST";
-  form.action = "$(link-login-only)";
-  form.style.display = "none";
-
-  var u = document.createElement("input");
-  u.name = "username";
-  u.value = voucher;
-
-  var p = document.createElement("input");
-  p.name = "password";
-  p.value = voucher;
-
-  var dst = document.createElement("input");
-  dst.name = "dst";
-  dst.value = "$(link-orig)";
-
-  var pop = document.createElement("input");
-  pop.name = "popup";
-  pop.value = "true";
-
-  form.appendChild(u);
-  form.appendChild(p);
-  form.appendChild(dst);
-  form.appendChild(pop);
-
-  document.body.appendChild(form);
-
-  form.target = "_self";
-  form.submit(); // 🔥 works better on iPhone than iframe
-}
 
 /* =========================================
-   WAKE RENDER SERVER
-   OLD DEVICE / CAPTIVE PORTAL FRIENDLY
+   START
 ========================================= */
 
-function wakeServer(){
-
-  try{
-
-    var xhr =
-      new XMLHttpRequest();
-
-
-    /*
-     * Open request asynchronously.
-     *
-     * IMPORTANT:
-     * We do NOT wait for this request.
-     * It will never block the MikroTik login.
-     */
-
-    xhr.open(
-      "GET",
-      "https://glad-afx-wifi.onrender.com/ping?ts=" +
-      new Date().getTime(),
-      true
-    );
-
-
-    /*
-     * Prevent browser caching.
-     */
-
-    try{
-
-      xhr.setRequestHeader(
-        "Cache-Control",
-        "no-cache, no-store, must-revalidate"
-      );
-
-      xhr.setRequestHeader(
-        "Pragma",
-        "no-cache"
-      );
-
-    }catch(e){}
-
-
-    /*
-     * Very short timeout.
-     *
-     * If Render is slow or unavailable,
-     * we simply stop waiting.
-     *
-     * This does NOT affect login.
-     */
-
-    xhr.timeout = 2000;
-
-
-    /*
-     * Successful request.
-     */
-
-    xhr.onreadystatechange =
-      function(){
-
-        if(
-          xhr.readyState === 4
-        ){
-
-          if(
-            xhr.status >= 200 &&
-            xhr.status < 400
-          ){
-
-            console.log(
-              "✅ Render server awake"
-            );
-
-          }else{
-
-            console.log(
-              "⚠️ Render wake returned:",
-              xhr.status
-            );
-
-          }
-
-        }
-
-      };
-
-
-    xhr.ontimeout =
-      function(){
-
-        console.log(
-          "⏳ Render wake timeout - continuing normally"
-        );
-
-      };
-
-
-    /*
-     * Network error.
-     */
-
-    xhr.onerror =
-      function(){
-
-        console.log(
-          "⚠️ Render wake failed - continuing normally"
-        );
-
-      };
-
-    xhr.send(null);
-
-
-    console.log(
-      "🚀 Render wake request sent"
-    );
-
-
-  }catch(e){
-
-    console.log(
-      "⚠️ Render wake unavailable:",
-      e
-    );
-
-  }
-
-}
-
-/* ===============================
-   INIT
-=============================== */
-window.onload = function () {
-    wakeServer();   // Wake Render immediately
-    loadPlans();
-
-    const input=document.getElementById("voucherInput");
-
-    // ===============================
-    // FIRST PRIORITY: URL VOUCHER
-    // ===============================
-    const urlVoucher = getVoucherFromUrl();
-
-    if (urlVoucher) {
-
-        console.log("📷 Voucher from QR:", urlVoucher);
-
-        if (input)
-            input.value = urlVoucher;
-
-        // Save it locally
-        saveVoucher(urlVoucher);
-
-        // Prevent loops
-        if (!wasLoginAttempted()) {
-
-            showLoader(
-                "Connecting...",
-                "Please wait while we connect you back to the internet"
-            );
-
-            setLoginAttempted();
-
-            autoLogin(urlVoucher);
-
-            return;
-        }
-    }
-
-
-    getSavedVoucher(function(savedVoucher){
-
-    if(!savedVoucher) return;
-
-    const input=document.getElementById("voucherInput");
-
-    if(input){
-        input.value=savedVoucher;
-    }
-
-    if(HAS_ERROR) return;
-
-    if(wasLoginAttempted()) return;
-
-    showLoader(
-        "We are connecting you back…",
-        "Please wait while we restore your internet"
-    );
-
-    setLoginAttempted();
-
-    autoLogin(savedVoucher);
-
-});
-
-};
-
-function setLoginAttempted(){
-  try{
-    sessionStorage.setItem("login_attempted", "1");
-  }catch(e){}
-}
-if (window.visualViewport) {
-
-    const nav = document.querySelector(".bottom-nav");
-
-    function keepBottom() {
-        nav.style.bottom = "0px";
-    }
-
-    visualViewport.addEventListener("resize", keepBottom);
-    visualViewport.addEventListener("scroll", keepBottom);
-
-}
-function wasLoginAttempted(){
-  try{
-    return sessionStorage.getItem("login_attempted") === "1";
-  }catch(e){
-    return false;
-  }
-}
-
-function clearLoginAttempted(){
-  try{
-    sessionStorage.removeItem("login_attempted");
-  }catch(e){}
-}
+loadReports();
 
 </script>
-
-<!-- Core JavaScript -->
-    <script src="./js/NetBillcore.js"></script>
-    <script src="./NetBillmain.js"></script>
 
 </body>
 </html>
